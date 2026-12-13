@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bayhne4t53q4v"]
+
+[ext_resource type="Script" uid="uid://bi54ftuqhdfn8" path="res://scripts/pipe_pair.gd" id="1_m2bs7"]
+[ext_resource type="Texture2D" uid="uid://bswcdheqvcutt" path="res://Flappy Bird Assets/Tiles/Style 1/PipeStyle1.png" id="1_t8jum"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_000v6"]
+size = Vector2(25, 444)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t8jum"]
+size = Vector2(25, 433)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
+size = Vector2(4, 52)
+
+[node name="PipePair" type="Node2D" unique_id=1831482748]
+script = ExtResource("1_m2bs7")
+
+[node name="BottomPipe" type="StaticBody2D" parent="." unique_id=79308667]
+position = Vector2(197, 178)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomPipe" unique_id=1529074193]
+position = Vector2(-14, -4)
+texture = ExtResource("1_t8jum")
+region_enabled = true
+region_rect = Rect2(-0.5550995, -0.7203331, 32.44445, 48.44444)
+
+[node name="BodyExtension" type="Sprite2D" parent="BottomPipe" unique_id=1283020240]
+position = Vector2(-14, 219)
+scale = Vector2(1, 100)
+texture = ExtResource("1_t8jum")
+region_enabled = true
+region_rect = Rect2(-0.555, 30, 32.444, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPipe" unique_id=603475512]
+position = Vector2(-13, 197)
+shape = SubResource("RectangleShape2D_000v6")
+
+[node name="TopPipe" type="StaticBody2D" parent="." unique_id=1513421182]
+position = Vector2(130, 67)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopPipe" unique_id=386949113]
+position = Vector2(53, 14)
+texture = ExtResource("1_t8jum")
+region_enabled = true
+region_rect = Rect2(-0.9406128, 43.878998, 32.977646, 36.26631)
+
+[node name="BodyExtension" type="Sprite2D" parent="TopPipe" unique_id=1420042178]
+position = Vector2(53, -203)
+scale = Vector2(1, 100)
+texture = ExtResource("1_t8jum")
+region_enabled = true
+region_rect = Rect2(-0.941, 30, 32.978, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe" unique_id=1927620561]
+position = Vector2(53.5, -185.5)
+shape = SubResource("RectangleShape2D_t8jum")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=548430128]
+position = Vector2(10, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=639397916]
+position = Vector2(184, 126)
+shape = SubResource("RectangleShape2D_apsbx")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]

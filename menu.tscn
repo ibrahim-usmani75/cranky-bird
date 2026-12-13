@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bt4hofiw3nsev"]
+
+[ext_resource type="Script" uid="uid://77nx42n1uq2l" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="FontFile" uid="uid://5g4srbje07c0" path="res://augiepixel.ttf" id="2_vjb58"]
+
+[node name="Menu" type="Control" unique_id=1642164659]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqeox")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1719918544]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15686275, 0.57254905, 1, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1808421648]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 52.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 26
+text = "SPACE to flap
+UP ARROW to crank it up
+(there's no going back, hehe)
+
+Press SPACE to start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1665379850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -77.0
+offset_bottom = -77.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8039216, 0.28627452, 0.36862746, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 41
+text = "CRANKY BIRD"
+horizontal_alignment = 1
+vertical_alignment = 1

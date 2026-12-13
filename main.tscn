@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://b0q3fmfoejlat"]
+
+[ext_resource type="Texture2D" uid="uid://b6jqgkieuoxt0" path="res://Flappy Bird Assets/Background/Background3.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dmwv61voj7gqf" path="res://scripts/main.gd" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://pkph8xmfqi0g" path="res://scenes/player.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bc7nsn61hbj6w" path="res://scenes/boundary.tscn" id="3_sugp2"]
+[ext_resource type="AudioStream" uid="uid://cwfbf0rgayvqy" path="res://sfx/Coin 3.wav" id="5_o6xl0"]
+[ext_resource type="FontFile" uid="uid://5g4srbje07c0" path="res://augiepixel.ttf" id="5_tipki"]
+[ext_resource type="AudioStream" uid="uid://d01alqh6iadsg" path="res://sfx/Powerup 2.wav" id="6_tipki"]
+[ext_resource type="AudioStream" uid="uid://cpfgtgnjnc0t0" path="res://sfx/Hit 4.wav" id="7_85g3d"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jea4y"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wlarf"]
+
+[node name="Node2D" type="Node2D" unique_id=643592439]
+script = ExtResource("1_tbgi4")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=262965494]
+position = Vector2(131, 424)
+zoom = Vector2(2, 2)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=843801015]
+position = Vector2(229.75003, 316)
+scale = Vector2(1.7910159, 2.5253909)
+texture = ExtResource("1_o5qli")
+
+[node name="TopBoundary" parent="." unique_id=1416413060 instance=ExtResource("3_sugp2")]
+position = Vector2(217, -5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopBoundary" unique_id=1564311826]
+shape = SubResource("WorldBoundaryShape2D_jea4y")
+
+[node name="BottomBoundary" parent="." unique_id=444406586 instance=ExtResource("3_sugp2")]
+position = Vector2(220, 627)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomBoundary" unique_id=171114714]
+position = Vector2(-3, 10)
+shape = SubResource("WorldBoundaryShape2D_wlarf")
+
+[node name="player" parent="." unique_id=84252793 instance=ExtResource("2_0wfyh")]
+z_index = 5
+position = Vector2(74, 416)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1812516589]
+wait_time = 1.7999999999999998
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=193191150]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=621593199]
+offset_left = 168.0
+offset_top = 14.0
+offset_right = 208.0
+offset_bottom = 56.0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("5_tipki")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id=1409480212]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("5_tipki")
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CrankLabel" type="Label" parent="CanvasLayer" unique_id=1804837485]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("5_tipki")
+theme_override_font_sizes/font_size = 27
+text = "CRANK: 0"
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="." unique_id=1829397869]
+stream = ExtResource("5_o6xl0")
+volume_db = -10.0
+
+[node name="CrankSound" type="AudioStreamPlayer2D" parent="." unique_id=1631026218]
+stream = ExtResource("6_tipki")
+volume_db = -10.0
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=1806109023]
+stream = ExtResource("7_85g3d")
+volume_db = -10.0
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

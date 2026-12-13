@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dppufq60e7tcf"
+path="res://.godot/imported/Coin 1.wav-8ecbee4199c2bd23be2694fe5cdf22df.sample"
+
+[deps]
+
+source_file="res://sfx/Coin 1.wav"
+dest_files=["res://.godot/imported/Coin 1.wav-8ecbee4199c2bd23be2694fe5cdf22df.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

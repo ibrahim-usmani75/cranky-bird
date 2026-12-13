@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cpptpgmp4tar8"
+path="res://.godot/imported/Fly 1.wav-6d02319a26affdee55d3badec6693cab.sample"
+
+[deps]
+
+source_file="res://sfx/Fly 1.wav"
+dest_files=["res://.godot/imported/Fly 1.wav-6d02319a26affdee55d3badec6693cab.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
